@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none';">
+  <title>Admin — Mes liens TV</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #101216;
+      color: #f4f6fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 48px 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card {
+      background-color: #1a202c;
+      border: 1px solid #303a4f;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"] {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      background-color: #101216;
+      color: #ffffff;
+      border: 2px solid #38445c;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    input[type="password"]:focus {
+      border-color: #facc15;
+    }
+
+    input.invalid {
+      border-color: #ef4444;
+    }
+
+    .field-hint {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #fca5a5;
+      display: none;
+    }
+
+    .field-hint.visible {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px 0;
+      cursor: pointer;
+      font-size: 15px;
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid #38445c;
+      background-color: #1e2430;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #29344a;
+      border-color: #93c5fd;
+    }
+
+    .btn:focus-visible {
+      border-color: #facc15;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    }
+
+    .btn:disabled,
+    .btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background-color: #1d4ed8;
+      border-color: #3b82f6;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #2563eb;
+      border-color: #93c5fd;
+    }
+
+    .btn-danger {
+      background-color: #3b181c;
+      border-color: #b91c1c;
+      color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #7f1d1d;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .alert.visible {
+      display: block;
+    }
+
+    .alert-error {
+      background-color: #2a1518;
+      border: 2px solid #ef4444;
+      color: #fecaca;
+    }
+
+    .alert-success {
+      background-color: #112a1d;
+      border: 2px solid #22c55e;
+      color: #bbf7d0;
+    }
+
+    .alert-info {
+      background-color: #17243a;
+      border: 2px solid #3b82f6;
+      color: #dbeafe;
+    }
+
+    .alert-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-card {
+      background-color: #1a202c;
+      border: 1px solid #303a4f;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .link-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .confirm-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background-color: #2a1518;
+      border: 1px solid #ef4444;
+      border-radius: 10px;
+    }
+
+    .confirm-box.visible {
+      display: block;
+    }
+
+    .confirm-text {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #fecaca;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .confirm-actions .btn {
+      flex: 1 1 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 8px 0 0 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      color: #94a3b8;
+      background-color: #1a202c;
+      border: 1px dashed #38445c;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .toolbar {
+        flex-direction: row;
+      }
+
+      .toolbar .btn {
+        flex: 1 1 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Admin — Liens TV</h1>
+      <button id="logout-btn" class="btn btn-sm hidden" type="button">Se déconnecter</button>
+    </header>
+
+    <div id="status-box" class="alert" role="status" aria-live="polite">
+      <div id="status-text"></div>
+      <div id="status-actions" class="alert-actions hidden"></div>
+    </div>
+
+    <section id="login-section" class="card">
+      <div class="field">
+        <label for="token-input">Token GitHub (fine-grained, dépôt drnoubby/tv)</label>
+        <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+      </div>
+
+      <label class="checkbox-row" for="remember-checkbox">
+        <input id="remember-checkbox" type="checkbox">
+        <span>Rester connecté sur cet appareil</span>
+      </label>
+
+      <button id="login-btn" class="btn btn-primary btn-full" type="button">Se connecter</button>
+      <p class="helper-text">Le token est envoyé uniquement à api.github.com et n'est jamais enregistré dans le dépôt.</p>
+    </section>
+
+    <section id="editor-section" class="hidden">
+      <div id="links-list"></div>
+
+      <div class="toolbar">
+        <button id="add-btn" class="btn" type="button">Ajouter un lien</button>
+        <button id="save-btn" class="btn btn-primary" type="button">Enregistrer</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var API_URL = 'https://api.github.com/repos/drnoubby/tv/contents/liens.json';
+      var STORAGE_KEY = 'tv_admin_github_token';
+
+      var loginSectionEl = document.getElementById('login-section');
+      var editorSectionEl = document.getElementById('editor-section');
+      var logoutBtnEl = document.getElementById('logout-btn');
+      var tokenInputEl = document.getElementById('token-input');
+      var rememberCheckboxEl = document.getElementById('remember-checkbox');
+      var loginBtnEl = document.getElementById('login-btn');
+      var linksListEl = document.getElementById('links-list');
+      var addBtnEl = document.getElementById('add-btn');
+      var saveBtnEl = document.getElementById('save-btn');
+      var statusBoxEl = document.getElementById('status-box');
+      var statusTextEl = document.getElementById('status-text');
+      var statusActionsEl = document.getElementById('status-actions');
+
+      var currentToken = '';
+      var currentSha = '';
+      var links = [];
+      var isBusy = false;
+      var hasLoadedEditor = false;
+
+      function clearChildren(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function isValidUrl(url) {
+        if (typeof url !== 'string') {
+          return false;
+        }
+        return /^https?:\/\/.+/i.test(url.trim());
+      }
+
+      function utf8ToBase64(str) {
+        var bytes = new TextEncoder().encode(str);
+        var binary = '';
+        for (var i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        var clean = b64.replace(/\s+/g, '');
+        var binary = atob(clean);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function saveToken(token, remember) {
+        try {
+          window.sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignorer
+        }
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignorer
+        }
+        try {
+          if (remember) {
+            window.localStorage.setItem(STORAGE_KEY, token);
+          } else {
+            window.sessionStorage.setItem(STORAGE_KEY, token);
+          }
+        } catch (e) {
+          // Stockage indisponible
+        }
+      }
+
+      function loadSavedToken() {
+        try {
+          var s = window.sessionStorage.getItem(STORAGE_KEY);
+          if (s) {
+            return { token: s, remember: false };
+          }
+        } catch (e) {
+          // Ignorer
+        }
+        try {
+          var l = window.localStorage.getItem(STORAGE_KEY);
+          if (l) {
+            return { token: l, remember: true };
+          }
+        } catch (e) {
+          // Ignorer
+        }
+        return null;
+      }
+
+      function clearSavedToken() {
+        try {
+          window.sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignorer
+        }
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignorer
+        }
+      }
+
+      function clearStatus() {
+        statusBoxEl.className = 'alert';
+        statusTextEl.textContent = '';
+        clearChildren(statusActionsEl);
+        statusActionsEl.className = 'alert-actions hidden';
+      }
+
+      function showStatus(type, message, actionButtons) {
+        statusBoxEl.className = 'alert alert-' + type + ' visible';
+        statusTextEl.textContent = message;
+        clearChildren(statusActionsEl);
+        if (actionButtons && actionButtons.length > 0) {
+          for (var i = 0; i < actionButtons.length; i++) {
+            var cfg = actionButtons[i];
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-sm' + (cfg.primary ? ' btn-primary' : '');
+            btn.textContent = cfg.label;
+            btn.addEventListener('click', cfg.onClick);
+            statusActionsEl.appendChild(btn);
+          }
+          statusActionsEl.className = 'alert-actions';
+        } else {
+          statusActionsEl.className = 'alert-actions hidden';
+        }
+      }
+
+      function allLinksValid() {
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].nom.trim().length === 0) {
+            return false;
+          }
+          if (!isValidUrl(links[i].url)) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function updateSaveButtonState() {
+        saveBtnEl.disabled = isBusy || !allLinksValid();
+        addBtnEl.disabled = isBusy;
+        loginBtnEl.disabled = isBusy;
+      }
+
+      function showLoginView() {
+        loginSectionEl.className = 'card';
+        editorSectionEl.className = 'hidden';
+        logoutBtnEl.className = 'btn btn-sm hidden';
+      }
+
+      function showEditorView() {
+        loginSectionEl.className = 'card hidden';
+        editorSectionEl.className = '';
+        logoutBtnEl.className = 'btn btn-sm';
+      }
+
+      function renderLinks(focusIndex) {
+        clearChildren(linksListEl);
+
+        if (links.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Aucun lien. Cliquez sur "Ajouter un lien" pour commencer.';
+          linksListEl.appendChild(empty);
+          updateSaveButtonState();
+          return;
+        }
+
+        var inputToFocus = null;
+
+        for (var i = 0; i < links.length; i++) {
+          (function (index) {
+            var item = links[index];
+            var card = document.createElement('div');
+            card.className = 'link-card';
+
+            var header = document.createElement('div');
+            header.className = 'link-card-header';
+            var idxLabel = document.createElement('span');
+            idxLabel.textContent = 'Lien #' + (index + 1);
+            header.appendChild(idxLabel);
+            card.appendChild(header);
+
+            // Champ Nom
+            var nameField = document.createElement('div');
+            nameField.className = 'field';
+            var nameLabel = document.createElement('label');
+            var nameId = 'link-name-' + index;
+            nameLabel.setAttribute('for', nameId);
+            nameLabel.textContent = 'Nom';
+            var nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = nameId;
+            nameInput.value = item.nom;
+            nameInput.placeholder = 'Ex : Mon site';
+            var nameHint = document.createElement('div');
+            nameHint.className = 'field-hint';
+            nameHint.textContent = 'Le nom est obligatoire.';
+
+            function syncNameValidity() {
+              var ok = links[index].nom.trim().length > 0;
+              nameInput.className = ok ? '' : 'invalid';
+              nameHint.className = ok ? 'field-hint' : 'field-hint visible';
+            }
+
+            nameInput.addEventListener('input', function () {
+              links[index].nom = nameInput.value;
+              syncNameValidity();
+              updateSaveButtonState();
+            });
+            syncNameValidity();
+
+            nameField.appendChild(nameLabel);
+            nameField.appendChild(nameInput);
+            nameField.appendChild(nameHint);
+            card.appendChild(nameField);
+
+            if (focusIndex === index) {
+              inputToFocus = nameInput;
+            }
+
+            // Champ URL
+            var urlField = document.createElement('div');
+            urlField.className = 'field';
+            var urlLabel = document.createElement('label');
+            var urlId = 'link-url-' + index;
+            urlLabel.setAttribute('for', urlId);
+            urlLabel.textContent = 'Adresse (URL)';
+            var urlInput = document.createElement('input');
+            urlInput.type = 'url';
+            urlInput.id = urlId;
+            urlInput.value = item.url;
+            urlInput.placeholder = 'https://...';
+            var urlHint = document.createElement('div');
+            urlHint.className = 'field-hint';
+            urlHint.textContent = 'Doit commencer par http:// ou https://.';
+
+            // Bouton Tester (créé ici pour synchroniser son href)
+            var testLink = document.createElement('a');
+            testLink.className = 'btn btn-sm';
+            testLink.textContent = 'Tester';
+            testLink.target = '_blank';
+            testLink.rel = 'noopener noreferrer';
+
+            function syncUrlValidity() {
+              var trimmed = links[index].url.trim();
+              var ok = isValidUrl(trimmed);
+              urlInput.className = ok ? '' : 'invalid';
+              urlHint.className = ok ? 'field-hint' : 'field-hint visible';
+              if (ok) {
+                testLink.setAttribute('href', trimmed);
+                testLink.className = 'btn btn-sm';
+              } else {
+                testLink.removeAttribute('href');
+                testLink.className = 'btn btn-sm disabled';
+              }
+            }
+
+            urlInput.addEventListener('input', function () {
+              links[index].url = urlInput.value;
+              syncUrlValidity();
+              updateSaveButtonState();
+            });
+            syncUrlValidity();
+
+            urlField.appendChild(urlLabel);
+            urlField.appendChild(urlInput);
+            urlField.appendChild(urlHint);
+            card.appendChild(urlField);
+
+            // Boutons d'action
+            var actions = document.createElement('div');
+            actions.className = 'card-actions';
+
+            var upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'btn btn-sm';
+            upBtn.textContent = 'Monter';
+            upBtn.disabled = index === 0;
+            upBtn.addEventListener('click', function () {
+              if (index > 0) {
+                var tmp = links[index - 1];
+                links[index - 1] = links[index];
+                links[index] = tmp;
+                renderLinks();
+              }
+            });
+
+            var downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'btn btn-sm';
+            downBtn.textContent = 'Descendre';
+            downBtn.disabled = index === links.length - 1;
+            downBtn.addEventListener('click', function () {
+              if (index < links.length - 1) {
+                var tmp = links[index + 1];
+                links[index + 1] = links[index];
+                links[index] = tmp;
+                renderLinks();
+              }
+            });
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-sm btn-danger';
+            delBtn.textContent = 'Supprimer';
+
+            // Zone de confirmation de suppression
+            var confirmBox = document.createElement('div');
+            confirmBox.className = 'confirm-box';
+            var confirmText = document.createElement('p');
+            confirmText.className = 'confirm-text';
+            confirmText.textContent = 'Supprimer ce lien ?';
+            var confirmActions = document.createElement('div');
+            confirmActions.className = 'confirm-actions';
+
+            var confirmYesBtn = document.createElement('button');
+            confirmYesBtn.type = 'button';
+            confirmYesBtn.className = 'btn btn-sm btn-danger';
+            confirmYesBtn.textContent = 'Confirmer';
+            confirmYesBtn.addEventListener('click', function () {
+              links.splice(index, 1);
+              renderLinks();
+            });
+
+            var confirmNoBtn = document.createElement('button');
+            confirmNoBtn.type = 'button';
+            confirmNoBtn.className = 'btn btn-sm';
+            confirmNoBtn.textContent = 'Annuler';
+            confirmNoBtn.addEventListener('click', function () {
+              confirmBox.className = 'confirm-box';
+            });
+
+            delBtn.addEventListener('click', function () {
+              confirmBox.className = 'confirm-box visible';
+            });
+
+            confirmActions.appendChild(confirmYesBtn);
+            confirmActions.appendChild(confirmNoBtn);
+            confirmBox.appendChild(confirmText);
+            confirmBox.appendChild(confirmActions);
+
+            actions.appendChild(upBtn);
+            actions.appendChild(downBtn);
+            actions.appendChild(testLink);
+            actions.appendChild(delBtn);
+
+            card.appendChild(actions);
+            card.appendChild(confirmBox);
+            linksListEl.appendChild(card);
+          })(i);
+        }
+
+        updateSaveButtonState();
+
+        if (inputToFocus) {
+          inputToFocus.focus();
+        }
+      }
+
+      function handleApiError(status, isSave) {
+        if (status === 401) {
+          var actions401 = [];
+          if (hasLoadedEditor) {
+            actions401.push({
+              label: 'Changer de token',
+              onClick: function () {
+                loginSectionEl.className = 'card';
+                tokenInputEl.focus();
+              }
+            });
+          } else {
+            clearSavedToken();
+            currentToken = '';
+          }
+          showStatus(
+            'error',
+            'Token invalide ou expiré (erreur 401). Vérifiez votre token GitHub.',
+            actions401
+          );
+          return;
+        }
+        if (status === 403 || status === 404) {
+          showStatus(
+            'error',
+            'Droits insuffisants (erreur ' + status + '). Vérifiez que votre token a accès en lecture/écriture (Contents) au dépôt drnoubby/tv.'
+          );
+          return;
+        }
+        if (status === 409) {
+          showStatus(
+            'error',
+            'Le fichier liens.json a été modifié ailleurs depuis le dernier chargement (erreur 409).',
+            [
+              {
+                label: 'Recharger la version actuelle',
+                primary: true,
+                onClick: function () {
+                  loadFromGitHub(currentToken);
+                }
+              }
+            ]
+          );
+          return;
+        }
+        showStatus(
+          'error',
+          (isSave ? 'Impossible d\'enregistrer' : 'Impossible de charger liens.json') +
+            ' (erreur HTTP ' + status + ').'
+        );
+      }
+
+      function loadFromGitHub(token) {
+        isBusy = true;
+        updateSaveButtonState();
+        showStatus('info', 'Chargement de liens.json...');
+
+        fetch(API_URL, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Accept': 'application/vnd.github+json'
+          }
+        })
+          .then(function (res) {
+            if (!res.ok) {
+              isBusy = false;
+              updateSaveButtonState();
+              handleApiError(res.status, false);
+              return null;
+            }
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data) {
+              return;
+            }
+            var decoded;
+            var parsed;
+            try {
+              decoded = base64ToUtf8(data.content || '');
+              parsed = JSON.parse(decoded);
+              if (!Array.isArray(parsed)) {
+                throw new Error('Format inattendu');
+              }
+            } catch (e) {
+              isBusy = false;
+              updateSaveButtonState();
+              showStatus('error', 'Le fichier liens.json sur GitHub est illisible ou mal formé.');
+              return;
+            }
+
+            currentToken = token;
+            currentSha = data.sha || '';
+            links = [];
+            for (var i = 0; i < parsed.length; i++) {
+              var entry = parsed[i];
+              links.push({
+                nom: entry && typeof entry.nom === 'string' ? entry.nom : '',
+                url: entry && typeof entry.url === 'string' ? entry.url : ''
+              });
+            }
+            hasLoadedEditor = true;
+            isBusy = false;
+            clearStatus();
+            showEditorView();
+            renderLinks();
+          })
+          .catch(function () {
+            isBusy = false;
+            updateSaveButtonState();
+            showStatus('error', 'Pas de réseau ou connexion impossible à api.github.com. Vérifiez votre connexion Internet.');
+          });
+      }
+
+      function saveToGitHub() {
+        if (isBusy || !allLinksValid()) {
+          return;
+        }
+        var payloadLinks = [];
+        for (var i = 0; i < links.length; i++) {
+          payloadLinks.push({
+            nom: links[i].nom.trim(),
+            url: links[i].url.trim()
+          });
+        }
+
+        var jsonText = JSON.stringify(payloadLinks, null, 2) + '\n';
+        var contentBase64 = utf8ToBase64(jsonText);
+
+        isBusy = true;
+        updateSaveButtonState();
+        showStatus('info', 'Enregistrement en cours...');
+
+        fetch(API_URL, {
+          method: 'PUT',
+          cache: 'no-store',
+          headers: {
+            'Authorization': 'Bearer ' + currentToken,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Mise à jour de liens.json',
+            content: contentBase64,
+            sha: currentSha
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) {
+              isBusy = false;
+              updateSaveButtonState();
+              handleApiError(res.status, true);
+              return null;
+            }
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data) {
+              return;
+            }
+            if (data.content && data.content.sha) {
+              currentSha = data.content.sha;
+            }
+            links = payloadLinks;
+            isBusy = false;
+            renderLinks();
+            showStatus('success', 'Enregistré, visible sur la télé d\'ici quelques minutes');
+          })
+          .catch(function () {
+            isBusy = false;
+            updateSaveButtonState();
+            showStatus('error', 'Pas de réseau ou connexion impossible à api.github.com. Vos modifications sont conservées, réessayez plus tard.');
+          });
+      }
+
+      loginBtnEl.addEventListener('click', function () {
+        var token = tokenInputEl.value.trim();
+        if (!token) {
+          showStatus('error', 'Veuillez coller votre token GitHub.');
+          tokenInputEl.focus();
+          return;
+        }
+        saveToken(token, rememberCheckboxEl.checked);
+        currentToken = token;
+        if (hasLoadedEditor) {
+          loginSectionEl.className = 'card hidden';
+          showStatus('info', 'Token mis à jour. Vous pouvez maintenant cliquer sur Enregistrer.');
+          updateSaveButtonState();
+        } else {
+          loadFromGitHub(token);
+        }
+      });
+
+      tokenInputEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          loginBtnEl.click();
+        }
+      });
+
+      logoutBtnEl.addEventListener('click', function () {
+        clearSavedToken();
+        currentToken = '';
+        currentSha = '';
+        links = [];
+        hasLoadedEditor = false;
+        tokenInputEl.value = '';
+        rememberCheckboxEl.checked = false;
+        clearChildren(linksListEl);
+        showLoginView();
+        showStatus('info', 'Vous êtes déconnecté.');
+      });
+
+      addBtnEl.addEventListener('click', function () {
+        links.push({ nom: '', url: '' });
+        renderLinks(links.length - 1);
+      });
+
+      saveBtnEl.addEventListener('click', function () {
+        saveToGitHub();
+      });
+
+      var saved = loadSavedToken();
+      if (saved && saved.token) {
+        rememberCheckboxEl.checked = saved.remember;
+        currentToken = saved.token;
+        loadFromGitHub(saved.token);
+      } else {
+        showLoginView();
+      }
+    })();
+  </script>
+</body>
+</html>
