@@ -13,33 +13,91 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #101216;
+      width: 100%;
+      height: 100%;
+      background-color: #0b0d12;
       color: #f4f6fa;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 32px;
       line-height: 1.3;
+      overflow-x: hidden;
+    }
+
+    /* Fond en fondu (aucun flou calculé sur la télé) */
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      -webkit-transition: opacity 0.45s ease;
+      transition: opacity 0.45s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-layer.active {
+      opacity: 1;
+    }
+
+    .bg-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 12, 18, 0.58) 0%,
+        rgba(10, 12, 18, 0.78) 52%,
+        rgba(10, 12, 18, 0.96) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
     }
 
     .page {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
-      padding: 48px 64px;
+      padding: 44px 64px 36px 64px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
     }
 
-    h1 {
-      margin: 0 0 36px 0;
-      font-size: 44px;
-      font-weight: bold;
-      color: #ffffff;
-      letter-spacing: 0.5px;
+    /* Barre supérieure */
+    .top-bar {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .top-left {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      max-width: 75%;
     }
 
     .notice {
       display: none;
-      margin: 0 0 32px 0;
-      padding: 20px 28px;
-      background-color: #3a2b0d;
+      padding: 12px 24px;
+      background-color: rgba(58, 43, 13, 0.92);
       border: 3px solid #f5b942;
-      border-radius: 14px;
+      border-radius: 12px;
       color: #ffebb3;
       font-size: 32px;
     }
@@ -48,69 +106,109 @@
       display: block;
     }
 
-    .status {
-      font-size: 34px;
-      color: #cbd5e1;
-      margin: 24px 0;
+    .clock {
+      font-size: 38px;
+      font-weight: bold;
+      color: #f8fafc;
+      letter-spacing: 1px;
+      margin-left: auto;
+      padding-left: 24px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
-    .links-grid {
+    /* Grande zone Hero du site sélectionné */
+    .hero {
+      margin: 8px 0 28px 0;
+      max-width: 1180px;
+      min-height: 260px;
+      opacity: 1;
+      -webkit-transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero-head {
       display: -webkit-flex;
       display: flex;
-      -webkit-flex-wrap: wrap;
-      flex-wrap: wrap;
-      margin: -16px;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 18px;
     }
 
-    .link-btn {
+    .hero-icon-wrap {
+      width: 78px;
+      height: 78px;
+      min-width: 78px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-right: 24px;
+      background-color: #1e293b;
+      border: 2px solid rgba(255, 255, 255, 0.22);
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
       align-items: center;
       -webkit-justify-content: center;
       justify-content: center;
-      width: calc(50% - 32px);
-      min-height: 132px;
-      margin: 16px;
-      padding: 28px 32px;
-      background-color: #1e2430;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 38px;
+      font-size: 40px;
       font-weight: bold;
-      text-align: center;
-      border: 4px solid #38445c;
-      border-radius: 18px;
-      cursor: pointer;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      outline: none;
-      -webkit-transition: background-color 0.12s ease, border-color 0.12s ease, -webkit-transform 0.12s ease;
-      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
-    }
-
-    .link-btn:hover {
-      background-color: #29344a;
-      border-color: #93c5fd;
-    }
-
-    .link-btn:focus,
-    .link-btn.is-focused {
-      background-color: #1d4ed8;
-      border-color: #facc15;
       color: #ffffff;
-      box-shadow: 0 0 0 6px #facc15;
-      -webkit-transform: scale(1.02);
-      transform: scale(1.02);
+    }
+
+    .hero-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-size: 52px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+      word-wrap: break-word;
+    }
+
+    .hero-title {
+      margin: 0 0 12px 0;
+      font-size: 34px;
+      font-weight: bold;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 32px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      max-height: 4.05em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Chargement et erreur */
+    .status {
+      font-size: 36px;
+      color: #cbd5e1;
+      margin: 32px 0;
     }
 
     .error-box {
       display: none;
       padding: 36px;
-      background-color: #2a1518;
+      background-color: rgba(42, 21, 24, 0.94);
       border: 4px solid #ef4444;
       border-radius: 18px;
-      max-width: 960px;
+      max-width: 980px;
+      margin: 24px 0;
     }
 
     .error-box.visible {
@@ -125,7 +223,7 @@
 
     .retry-btn {
       display: inline-block;
-      padding: 24px 48px;
+      padding: 22px 44px;
       background-color: #1e2430;
       color: #ffffff;
       font-family: Arial, Helvetica, sans-serif;
@@ -135,43 +233,238 @@
       border-radius: 16px;
       cursor: pointer;
       outline: none;
-    }
-
-    .retry-btn:hover {
-      background-color: #29344a;
-      border-color: #93c5fd;
+      -webkit-transition: -webkit-transform 0.18s ease;
+      transition: transform 0.18s ease;
     }
 
     .retry-btn:focus,
     .retry-btn.is-focused {
       background-color: #1d4ed8;
-      border-color: #facc15;
-      box-shadow: 0 0 0 6px #facc15;
+      border-color: #ffffff;
+      box-shadow: 0 0 28px 6px rgba(59, 130, 246, 0.85);
+      -webkit-transform: scale(1.04);
+      transform: scale(1.04);
     }
 
-    @media (max-width: 900px) {
+    /* Rangée basse de cartes 16:9 */
+    .rail-section {
+      margin-top: auto;
+    }
+
+    .cards-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin: -18px -48px -22px -48px;
+      padding: 0;
+    }
+
+    .cards-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 48px 52px 52px 52px;
+    }
+
+    .card {
+      position: relative;
+      display: block;
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      width: 432px;
+      height: 243px;
+      margin-right: 30px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      outline: none;
+      cursor: pointer;
+      opacity: 1;
+      -webkit-transform: scale(1) translateY(0);
+      transform: scale(1) translateY(0);
+      -webkit-transition: -webkit-transform 0.22s ease, opacity 0.35s ease;
+      transition: transform 0.22s ease, opacity 0.35s ease;
+    }
+
+    .card:last-child {
+      margin-right: 0;
+    }
+
+    .card.card-enter {
+      opacity: 0;
+      -webkit-transform: translateY(20px);
+      transform: translateY(20px);
+    }
+
+    .card:focus,
+    .card.is-focused {
+      z-index: 4;
+      -webkit-transform: scale(1.07) translateY(0);
+      transform: scale(1.07) translateY(0);
+    }
+
+    /* Halo + bordure lumineuse animés uniquement via opacity */
+    .card-glow {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      border-radius: 22px;
+      border: 5px solid #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-transition: opacity 0.22s ease;
+      transition: opacity 0.22s ease;
+      z-index: 3;
+    }
+
+    .card:focus .card-glow,
+    .card.is-focused .card-glow {
+      opacity: 1;
+    }
+
+    .card-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background-color: #161b26;
+      z-index: 2;
+    }
+
+    .card-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-monogram {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 44px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-size: 98px;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+
+    .card-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58%;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.86) 100%
+      );
+      pointer-events: none;
+    }
+
+    .card-label {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      font-size: 32px;
+      font-weight: bold;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
       .page {
-        padding: 32px;
+        padding: 28px 32px;
       }
 
-      .link-btn {
-        width: calc(100% - 32px);
+      .hero-name {
+        font-size: 40px;
+      }
+
+      .card {
+        width: 352px;
+        height: 198px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-layer,
+      .hero,
+      .card,
+      .card-glow,
+      .retry-btn {
+        -webkit-transition: none !important;
+        transition: none !important;
+      }
+
+      .card.card-enter {
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <h1>Mes liens TV</h1>
+  <div id="bg-a" class="bg-layer active"></div>
+  <div id="bg-b" class="bg-layer"></div>
+  <div class="bg-scrim"></div>
 
-    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div class="page">
+    <div class="top-bar">
+      <div class="top-left">
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      </div>
+      <div id="clock" class="clock" aria-label="Heure actuelle">--:--</div>
+    </div>
+
     <div id="loading" class="status">Chargement...</div>
-    <div id="links-grid" class="links-grid" aria-label="Liste des sites"></div>
 
     <div id="error-box" class="error-box" role="alert">
       <p id="error-text" class="error-text">Impossible de charger la liste des liens.</p>
       <button id="retry-btn" class="retry-btn" type="button">Réessayer</button>
     </div>
+
+    <section id="hero" class="hero hidden" aria-live="polite">
+      <div class="hero-head">
+        <div id="hero-icon-wrap" class="hero-icon-wrap"></div>
+        <h1 id="hero-name" class="hero-name"></h1>
+      </div>
+      <p id="hero-title" class="hero-title"></p>
+      <p id="hero-desc" class="hero-desc"></p>
+    </section>
+
+    <section id="rail-section" class="rail-section hidden" aria-label="Liste des sites">
+      <div id="cards-viewport" class="cards-viewport">
+        <div id="cards-row" class="cards-row"></div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -179,24 +472,86 @@
       'use strict';
 
       var STORAGE_KEY = 'tv_liens_cache_v1';
-      var JSON_URL = 'liens.json';
+      var LINKS_URL = 'liens.json';
+      var DATA_URL = 'donnees.json';
 
+      var FALLBACK_PALETTE = [
+        { from: '#1e3a8a', to: '#0f172a', accent: '#3b82f6' },
+        { from: '#581c87', to: '#170f2e', accent: '#a855f7' },
+        { from: '#0f766e', to: '#0b2229', accent: '#14b8a6' },
+        { from: '#9a3412', to: '#26110b', accent: '#f97316' },
+        { from: '#9f1239', to: '#260c17', accent: '#f43f5e' },
+        { from: '#155e75', to: '#0b1e29', accent: '#06b6d4' },
+        { from: '#3f6212', to: '#13210b', accent: '#84cc16' },
+        { from: '#3730a3', to: '#11102e', accent: '#6366f1' }
+      ];
+
+      var bgAEl = document.getElementById('bg-a');
+      var bgBEl = document.getElementById('bg-b');
       var noticeEl = document.getElementById('notice');
+      var clockEl = document.getElementById('clock');
       var loadingEl = document.getElementById('loading');
-      var gridEl = document.getElementById('links-grid');
       var errorBoxEl = document.getElementById('error-box');
       var errorTextEl = document.getElementById('error-text');
       var retryBtnEl = document.getElementById('retry-btn');
+      var heroEl = document.getElementById('hero');
+      var heroIconWrapEl = document.getElementById('hero-icon-wrap');
+      var heroNameEl = document.getElementById('hero-name');
+      var heroTitleEl = document.getElementById('hero-title');
+      var heroDescEl = document.getElementById('hero-desc');
+      var railSectionEl = document.getElementById('rail-section');
+      var cardsViewportEl = document.getElementById('cards-viewport');
+      var cardsRowEl = document.getElementById('cards-row');
 
-      var buttons = [];
+      var linksData = [];
+      var metaMap = {};
+      var cards = [];
       var currentIndex = 0;
+      var activeBgSlot = 'a';
+      var currentBgKey = '';
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function updateClock() {
+        var now = new Date();
+        clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      }
+
+      function clearChildren(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
 
       function isValidUrl(url) {
         if (typeof url !== 'string') {
           return false;
         }
-        var trimmed = url.trim();
-        return /^https?:\/\/.+/i.test(trimmed);
+        return /^https?:\/\/.+/i.test(url.trim());
+      }
+
+      function isValidHexColor(color) {
+        return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color.trim());
+      }
+
+      function getFirstLetter(name) {
+        if (!name || typeof name !== 'string') {
+          return '?';
+        }
+        var trimmed = name.trim();
+        return trimmed.length > 0 ? trimmed.charAt(0).toUpperCase() : '?';
+      }
+
+      function getPaletteFor(name, index) {
+        var hash = index;
+        if (typeof name === 'string') {
+          for (var i = 0; i < name.length; i++) {
+            hash = (hash * 31 + name.charCodeAt(i)) % 10000;
+          }
+        }
+        return FALLBACK_PALETTE[Math.abs(hash) % FALLBACK_PALETTE.length];
       }
 
       function parseLinks(data) {
@@ -232,38 +587,152 @@
           if (!raw) {
             return null;
           }
-          var parsed = JSON.parse(raw);
-          return parseLinks(parsed);
+          return parseLinks(JSON.parse(raw));
         } catch (e) {
           return null;
         }
       }
 
+      function getSiteMeta(url) {
+        if (metaMap && metaMap[url] && typeof metaMap[url] === 'object') {
+          return metaMap[url];
+        }
+        return {};
+      }
+
+      function getSiteAccent(item, index) {
+        var meta = getSiteMeta(item.url);
+        if (isValidHexColor(meta.couleur)) {
+          return meta.couleur.trim();
+        }
+        return getPaletteFor(item.nom, index).accent;
+      }
+
+      function setHeroIconFallback(letter, palette) {
+        clearChildren(heroIconWrapEl);
+        heroIconWrapEl.style.backgroundImage = 'linear-gradient(135deg, ' + palette.from + ' 0%, ' + palette.to + ' 100%)';
+        heroIconWrapEl.textContent = letter;
+      }
+
+      function updateBackground(item, index) {
+        var meta = getSiteMeta(item.url);
+        var palette = getPaletteFor(item.nom, index);
+        var nextKey = meta.fond ? 'img:' + meta.fond : 'grad:' + palette.from + ':' + palette.to;
+
+        if (nextKey === currentBgKey) {
+          return;
+        }
+        currentBgKey = nextKey;
+
+        var incoming = activeBgSlot === 'a' ? bgBEl : bgAEl;
+        var outgoing = activeBgSlot === 'a' ? bgAEl : bgBEl;
+
+        if (meta.fond && typeof meta.fond === 'string') {
+          incoming.style.backgroundImage = 'url("' + meta.fond.replace(/"/g, '') + '")';
+        } else {
+          incoming.style.backgroundImage = 'radial-gradient(circle at 20% 20%, ' + palette.from + ' 0%, #0b0d12 72%)';
+        }
+
+        incoming.className = 'bg-layer active';
+        outgoing.className = 'bg-layer';
+        activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
+      }
+
+      function updateHero(index) {
+        if (index < 0 || index >= linksData.length) {
+          return;
+        }
+        var item = linksData[index];
+        var meta = getSiteMeta(item.url);
+        var palette = getPaletteFor(item.nom, index);
+        var letter = getFirstLetter(item.nom);
+
+        // Icône
+        if (meta.icone && typeof meta.icone === 'string') {
+          clearChildren(heroIconWrapEl);
+          heroIconWrapEl.style.backgroundImage = 'none';
+          var img = document.createElement('img');
+          img.className = 'hero-icon-img';
+          img.alt = '';
+          img.onerror = function () {
+            setHeroIconFallback(letter, palette);
+          };
+          img.src = meta.icone;
+          heroIconWrapEl.appendChild(img);
+        } else {
+          setHeroIconFallback(letter, palette);
+        }
+
+        // Le nom affiché reste toujours celui de liens.json
+        heroNameEl.textContent = item.nom;
+
+        // Titre du site (si différent ou disponible)
+        var titre = typeof meta.titre === 'string' ? meta.titre.trim() : '';
+        if (titre.length > 0 && titre.toLowerCase() !== item.nom.toLowerCase()) {
+          heroTitleEl.textContent = titre;
+          heroTitleEl.className = 'hero-title';
+        } else {
+          heroTitleEl.textContent = '';
+          heroTitleEl.className = 'hero-title hidden';
+        }
+
+        // Description (3 lignes max)
+        var desc = typeof meta.description === 'string' ? meta.description.trim() : '';
+        if (desc.length > 0) {
+          heroDescEl.textContent = desc;
+          heroDescEl.className = 'hero-desc';
+        } else {
+          heroDescEl.textContent = '';
+          heroDescEl.className = 'hero-desc hidden';
+        }
+
+        updateBackground(item, index);
+      }
+
+      function scrollCardIntoView(cardEl) {
+        try {
+          var viewportWidth = cardsViewportEl.clientWidth;
+          var targetLeft = cardEl.offsetLeft - Math.floor((viewportWidth - cardEl.offsetWidth) / 2);
+          if (targetLeft < 0) {
+            targetLeft = 0;
+          }
+          cardsViewportEl.scrollLeft = targetLeft;
+        } catch (e) {
+          // Ignorer
+        }
+      }
+
       function clearFocusClasses() {
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].className = 'link-btn';
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].className.indexOf('card-enter') !== -1) {
+            cards[i].className = 'card card-enter';
+          } else {
+            cards[i].className = 'card';
+          }
         }
         retryBtnEl.className = 'retry-btn';
       }
 
-      function focusButton(index) {
-        if (buttons.length === 0) {
+      function focusCard(index) {
+        if (cards.length === 0) {
           return;
         }
         if (index < 0) {
           index = 0;
         }
-        if (index >= buttons.length) {
-          index = buttons.length - 1;
+        if (index >= cards.length) {
+          index = cards.length - 1;
         }
         clearFocusClasses();
         currentIndex = index;
-        var btn = buttons[currentIndex];
-        btn.className = 'link-btn is-focused';
+        var card = cards[currentIndex];
+        card.className = 'card is-focused';
+        updateHero(currentIndex);
+        scrollCardIntoView(card);
         try {
-          btn.focus();
+          card.focus();
         } catch (e) {
-          // Ignorer si focus échoue
+          // Ignorer
         }
       }
 
@@ -277,20 +746,14 @@
         }
       }
 
-      function getColumnCount() {
-        if (buttons.length <= 1) {
-          return 1;
-        }
-        var firstTop = buttons[0].offsetTop;
-        var cols = 0;
-        for (var i = 0; i < buttons.length; i++) {
-          if (Math.abs(buttons[i].offsetTop - firstTop) < 10) {
-            cols++;
-          } else {
-            break;
-          }
-        }
-        return cols > 0 ? cols : 1;
+      function buildFallbackSurface(surfaceEl, item, index) {
+        var palette = getPaletteFor(item.nom, index);
+        surfaceEl.style.backgroundImage = 'linear-gradient(135deg, ' + palette.from + ' 0%, ' + palette.to + ' 100%)';
+
+        var mono = document.createElement('div');
+        mono.className = 'card-monogram';
+        mono.textContent = getFirstLetter(item.nom);
+        surfaceEl.appendChild(mono);
       }
 
       function showLoading() {
@@ -298,16 +761,34 @@
         noticeEl.className = 'notice';
         noticeEl.textContent = '';
         errorBoxEl.className = 'error-box';
-        gridEl.innerHTML = '';
-        buttons = [];
+        heroEl.className = 'hero hidden';
+        railSectionEl.className = 'rail-section hidden';
+        clearChildren(cardsRowEl);
+        cards = [];
         currentIndex = 0;
       }
 
-      function renderLinks(links, isOffline) {
+      function showError(message) {
+        loadingEl.style.display = 'none';
+        noticeEl.className = 'notice';
+        noticeEl.textContent = '';
+        heroEl.className = 'hero hidden';
+        railSectionEl.className = 'rail-section hidden';
+        clearChildren(cardsRowEl);
+        cards = [];
+        errorTextEl.textContent = message;
+        errorBoxEl.className = 'error-box visible';
+        focusRetry();
+      }
+
+      function renderCards(links, isOffline) {
+        linksData = links;
         loadingEl.style.display = 'none';
         errorBoxEl.className = 'error-box';
-        gridEl.innerHTML = '';
-        buttons = [];
+        heroEl.className = 'hero';
+        railSectionEl.className = 'rail-section';
+        clearChildren(cardsRowEl);
+        cards = [];
 
         if (isOffline) {
           noticeEl.textContent = 'Liste enregistrée affichée (impossible de lire liens.json).';
@@ -318,62 +799,93 @@
         }
 
         for (var i = 0; i < links.length; i++) {
-          var a = document.createElement('a');
-          a.className = 'link-btn';
-          a.setAttribute('href', links[i].url);
-          a.textContent = links[i].nom;
-          (function (idx, el) {
-            el.addEventListener('focus', function () {
+          (function (idx) {
+            var item = links[idx];
+            var meta = getSiteMeta(item.url);
+            var accent = getSiteAccent(item, idx);
+
+            var a = document.createElement('a');
+            a.className = 'card card-enter';
+            a.setAttribute('href', item.url);
+
+            var glow = document.createElement('div');
+            glow.className = 'card-glow';
+            glow.style.boxShadow = '0 0 36px 8px ' + accent;
+            a.appendChild(glow);
+
+            var surface = document.createElement('div');
+            surface.className = 'card-surface';
+
+            if (meta.image && typeof meta.image === 'string') {
+              var img = document.createElement('img');
+              img.className = 'card-img';
+              img.alt = '';
+              img.onerror = function () {
+                if (img.parentNode === surface) {
+                  surface.removeChild(img);
+                }
+                buildFallbackSurface(surface, item, idx);
+              };
+              img.src = meta.image;
+              surface.appendChild(img);
+            } else {
+              buildFallbackSurface(surface, item, idx);
+            }
+
+            var scrim = document.createElement('div');
+            scrim.className = 'card-scrim';
+            surface.appendChild(scrim);
+
+            var label = document.createElement('div');
+            label.className = 'card-label';
+            label.textContent = item.nom;
+            surface.appendChild(label);
+
+            a.appendChild(surface);
+
+            a.addEventListener('focus', function () {
               clearFocusClasses();
               currentIndex = idx;
-              el.className = 'link-btn is-focused';
+              a.className = 'card is-focused';
+              updateHero(idx);
+              scrollCardIntoView(a);
             });
-            el.addEventListener('mouseenter', function () {
-              focusButton(idx);
+
+            a.addEventListener('mouseenter', function () {
+              focusCard(idx);
             });
-          })(i, a);
-          gridEl.appendChild(a);
-          buttons.push(a);
+
+            cardsRowEl.appendChild(a);
+            cards.push(a);
+
+            // Apparition douce décalée (transform + opacity uniquement)
+            window.setTimeout(function () {
+              if (idx === currentIndex) {
+                a.className = 'card is-focused';
+              } else {
+                a.className = 'card';
+              }
+            }, 30 + idx * 55);
+          })(i);
         }
 
-        focusButton(0);
+        focusCard(0);
       }
 
-      function showError(message) {
-        loadingEl.style.display = 'none';
-        noticeEl.className = 'notice';
-        noticeEl.textContent = '';
-        gridEl.innerHTML = '';
-        buttons = [];
-        errorTextEl.textContent = message;
-        errorBoxEl.className = 'error-box visible';
-        focusRetry();
-      }
-
-      function handleLoadFailure() {
-        var cached = loadCache();
-        if (cached) {
-          renderLinks(cached, true);
-        } else {
-          showError('Impossible de charger liens.json et aucune liste enregistrée n\'est disponible.');
-        }
-      }
-
-      function loadLinks() {
-        showLoading();
+      function fetchJson(url, callback) {
         var done = false;
         var xhr = new XMLHttpRequest();
-        var url = JSON_URL + '?t=' + new Date().getTime();
+        var fullUrl = url + '?t=' + new Date().getTime();
 
-        function finishWithError() {
+        function finish(ok, data) {
           if (done) {
             return;
           }
           done = true;
-          handleLoadFailure();
+          callback(ok, data);
         }
 
-        xhr.open('GET', url, true);
+        xhr.open('GET', fullUrl, true);
         xhr.timeout = 10000;
 
         xhr.onreadystatechange = function () {
@@ -383,32 +895,79 @@
           if (xhr.status >= 200 && xhr.status < 300) {
             try {
               var parsed = JSON.parse(xhr.responseText);
-              var valid = parseLinks(parsed);
-              if (valid) {
-                done = true;
-                saveCache(valid);
-                renderLinks(valid, false);
-                return;
-              }
+              finish(true, parsed);
+              return;
             } catch (e) {
               // JSON invalide
             }
           }
-          finishWithError();
+          finish(false, null);
         };
 
-        xhr.ontimeout = finishWithError;
-        xhr.onerror = finishWithError;
+        xhr.ontimeout = function () {
+          finish(false, null);
+        };
+
+        xhr.onerror = function () {
+          finish(false, null);
+        };
 
         try {
           xhr.send(null);
         } catch (e) {
-          finishWithError();
+          finish(false, null);
         }
       }
 
+      function loadAll() {
+        showLoading();
+        var linksReady = false;
+        var dataReady = false;
+        var linksResult = null;
+        var linksOk = false;
+
+        function tryFinish() {
+          if (!linksReady || !dataReady) {
+            return;
+          }
+          if (linksOk && linksResult) {
+            saveCache(linksResult);
+            renderCards(linksResult, false);
+          } else {
+            var cached = loadCache();
+            if (cached) {
+              renderCards(cached, true);
+            } else {
+              showError('Impossible de charger liens.json et aucune liste enregistrée n\'est disponible.');
+            }
+          }
+        }
+
+        fetchJson(LINKS_URL, function (ok, data) {
+          if (ok) {
+            var valid = parseLinks(data);
+            if (valid) {
+              linksOk = true;
+              linksResult = valid;
+            }
+          }
+          linksReady = true;
+          tryFinish();
+        });
+
+        fetchJson(DATA_URL, function (ok, data) {
+          if (ok && data && typeof data === 'object' && Object.prototype.toString.call(data) === '[object Object]') {
+            metaMap = data;
+          } else {
+            metaMap = {};
+          }
+          dataReady = true;
+          tryFinish();
+        });
+      }
+
       retryBtnEl.addEventListener('click', function () {
-        loadLinks();
+        loadAll();
       });
 
       retryBtnEl.addEventListener('focus', function () {
@@ -425,58 +984,43 @@
             focusRetry();
           } else if (code === 13) {
             e.preventDefault();
-            loadLinks();
+            loadAll();
           }
           return;
         }
 
-        if (buttons.length === 0) {
+        if (cards.length === 0) {
           return;
         }
 
-        var cols = getColumnCount();
-        var nextIndex = currentIndex;
-
-        if (code === 39) {
-          // Droite
+        if (code === 39 || code === 40) {
+          // Droite / Bas
           e.preventDefault();
-          if (currentIndex < buttons.length - 1) {
-            nextIndex = currentIndex + 1;
+          if (currentIndex < cards.length - 1) {
+            focusCard(currentIndex + 1);
+          } else {
+            focusCard(currentIndex);
           }
-          focusButton(nextIndex);
-        } else if (code === 37) {
-          // Gauche
+        } else if (code === 37 || code === 38) {
+          // Gauche / Haut
           e.preventDefault();
           if (currentIndex > 0) {
-            nextIndex = currentIndex - 1;
+            focusCard(currentIndex - 1);
+          } else {
+            focusCard(currentIndex);
           }
-          focusButton(nextIndex);
-        } else if (code === 40) {
-          // Bas
-          e.preventDefault();
-          if (currentIndex + cols < buttons.length) {
-            nextIndex = currentIndex + cols;
-          } else if (Math.floor(currentIndex / cols) < Math.floor((buttons.length - 1) / cols)) {
-            nextIndex = buttons.length - 1;
-          }
-          focusButton(nextIndex);
-        } else if (code === 38) {
-          // Haut
-          e.preventDefault();
-          if (currentIndex - cols >= 0) {
-            nextIndex = currentIndex - cols;
-          }
-          focusButton(nextIndex);
         } else if (code === 13) {
           // OK / Entrée
-          if (document.activeElement !== buttons[currentIndex]) {
+          if (document.activeElement !== cards[currentIndex]) {
             e.preventDefault();
-            window.location.href = buttons[currentIndex].href;
+            window.location.href = cards[currentIndex].href;
           }
         }
       });
 
-      loadLinks();
+      updateClock();
+      window.setInterval(updateClock, 15000);
+      loadAll();
     })();
   </script>
 </body>
