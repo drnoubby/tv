@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TV — Mes liens</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #101216;
+      color: #f4f6fa;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 32px;
+      line-height: 1.3;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 48px 64px;
+    }
+
+    h1 {
+      margin: 0 0 36px 0;
+      font-size: 44px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 32px 0;
+      padding: 20px 28px;
+      background-color: #3a2b0d;
+      border: 3px solid #f5b942;
+      border-radius: 14px;
+      color: #ffebb3;
+      font-size: 32px;
+    }
+
+    .notice.visible {
+      display: block;
+    }
+
+    .status {
+      font-size: 34px;
+      color: #cbd5e1;
+      margin: 24px 0;
+    }
+
+    .links-grid {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin: -16px;
+    }
+
+    .link-btn {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      width: calc(50% - 32px);
+      min-height: 132px;
+      margin: 16px;
+      padding: 28px 32px;
+      background-color: #1e2430;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 38px;
+      font-weight: bold;
+      text-align: center;
+      border: 4px solid #38445c;
+      border-radius: 18px;
+      cursor: pointer;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      outline: none;
+      -webkit-transition: background-color 0.12s ease, border-color 0.12s ease, -webkit-transform 0.12s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .link-btn:hover {
+      background-color: #29344a;
+      border-color: #93c5fd;
+    }
+
+    .link-btn:focus,
+    .link-btn.is-focused {
+      background-color: #1d4ed8;
+      border-color: #facc15;
+      color: #ffffff;
+      box-shadow: 0 0 0 6px #facc15;
+      -webkit-transform: scale(1.02);
+      transform: scale(1.02);
+    }
+
+    .error-box {
+      display: none;
+      padding: 36px;
+      background-color: #2a1518;
+      border: 4px solid #ef4444;
+      border-radius: 18px;
+      max-width: 960px;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .error-text {
+      margin: 0 0 32px 0;
+      font-size: 34px;
+      color: #fecaca;
+    }
+
+    .retry-btn {
+      display: inline-block;
+      padding: 24px 48px;
+      background-color: #1e2430;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 36px;
+      font-weight: bold;
+      border: 4px solid #64748b;
+      border-radius: 16px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .retry-btn:hover {
+      background-color: #29344a;
+      border-color: #93c5fd;
+    }
+
+    .retry-btn:focus,
+    .retry-btn.is-focused {
+      background-color: #1d4ed8;
+      border-color: #facc15;
+      box-shadow: 0 0 0 6px #facc15;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 32px;
+      }
+
+      .link-btn {
+        width: calc(100% - 32px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Mes liens TV</h1>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div id="loading" class="status">Chargement...</div>
+    <div id="links-grid" class="links-grid" aria-label="Liste des sites"></div>
+
+    <div id="error-box" class="error-box" role="alert">
+      <p id="error-text" class="error-text">Impossible de charger la liste des liens.</p>
+      <button id="retry-btn" class="retry-btn" type="button">Réessayer</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'tv_liens_cache_v1';
+      var JSON_URL = 'liens.json';
+
+      var noticeEl = document.getElementById('notice');
+      var loadingEl = document.getElementById('loading');
+      var gridEl = document.getElementById('links-grid');
+      var errorBoxEl = document.getElementById('error-box');
+      var errorTextEl = document.getElementById('error-text');
+      var retryBtnEl = document.getElementById('retry-btn');
+
+      var buttons = [];
+      var currentIndex = 0;
+
+      function isValidUrl(url) {
+        if (typeof url !== 'string') {
+          return false;
+        }
+        var trimmed = url.trim();
+        return /^https?:\/\/.+/i.test(trimmed);
+      }
+
+      function parseLinks(data) {
+        if (!data || Object.prototype.toString.call(data) !== '[object Array]') {
+          return null;
+        }
+        var valid = [];
+        for (var i = 0; i < data.length; i++) {
+          var item = data[i];
+          if (!item || typeof item !== 'object') {
+            continue;
+          }
+          var nom = typeof item.nom === 'string' ? item.nom.trim() : '';
+          var url = typeof item.url === 'string' ? item.url.trim() : '';
+          if (nom.length > 0 && isValidUrl(url)) {
+            valid.push({ nom: nom, url: url });
+          }
+        }
+        return valid.length > 0 ? valid : null;
+      }
+
+      function saveCache(links) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+        } catch (e) {
+          // Stockage indisponible
+        }
+      }
+
+      function loadCache() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return null;
+          }
+          var parsed = JSON.parse(raw);
+          return parseLinks(parsed);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearFocusClasses() {
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].className = 'link-btn';
+        }
+        retryBtnEl.className = 'retry-btn';
+      }
+
+      function focusButton(index) {
+        if (buttons.length === 0) {
+          return;
+        }
+        if (index < 0) {
+          index = 0;
+        }
+        if (index >= buttons.length) {
+          index = buttons.length - 1;
+        }
+        clearFocusClasses();
+        currentIndex = index;
+        var btn = buttons[currentIndex];
+        btn.className = 'link-btn is-focused';
+        try {
+          btn.focus();
+        } catch (e) {
+          // Ignorer si focus échoue
+        }
+      }
+
+      function focusRetry() {
+        clearFocusClasses();
+        retryBtnEl.className = 'retry-btn is-focused';
+        try {
+          retryBtnEl.focus();
+        } catch (e) {
+          // Ignorer
+        }
+      }
+
+      function getColumnCount() {
+        if (buttons.length <= 1) {
+          return 1;
+        }
+        var firstTop = buttons[0].offsetTop;
+        var cols = 0;
+        for (var i = 0; i < buttons.length; i++) {
+          if (Math.abs(buttons[i].offsetTop - firstTop) < 10) {
+            cols++;
+          } else {
+            break;
+          }
+        }
+        return cols > 0 ? cols : 1;
+      }
+
+      function showLoading() {
+        loadingEl.style.display = 'block';
+        noticeEl.className = 'notice';
+        noticeEl.textContent = '';
+        errorBoxEl.className = 'error-box';
+        gridEl.innerHTML = '';
+        buttons = [];
+        currentIndex = 0;
+      }
+
+      function renderLinks(links, isOffline) {
+        loadingEl.style.display = 'none';
+        errorBoxEl.className = 'error-box';
+        gridEl.innerHTML = '';
+        buttons = [];
+
+        if (isOffline) {
+          noticeEl.textContent = 'Liste enregistrée affichée (impossible de lire liens.json).';
+          noticeEl.className = 'notice visible';
+        } else {
+          noticeEl.textContent = '';
+          noticeEl.className = 'notice';
+        }
+
+        for (var i = 0; i < links.length; i++) {
+          var a = document.createElement('a');
+          a.className = 'link-btn';
+          a.setAttribute('href', links[i].url);
+          a.textContent = links[i].nom;
+          (function (idx, el) {
+            el.addEventListener('focus', function () {
+              clearFocusClasses();
+              currentIndex = idx;
+              el.className = 'link-btn is-focused';
+            });
+            el.addEventListener('mouseenter', function () {
+              focusButton(idx);
+            });
+          })(i, a);
+          gridEl.appendChild(a);
+          buttons.push(a);
+        }
+
+        focusButton(0);
+      }
+
+      function showError(message) {
+        loadingEl.style.display = 'none';
+        noticeEl.className = 'notice';
+        noticeEl.textContent = '';
+        gridEl.innerHTML = '';
+        buttons = [];
+        errorTextEl.textContent = message;
+        errorBoxEl.className = 'error-box visible';
+        focusRetry();
+      }
+
+      function handleLoadFailure() {
+        var cached = loadCache();
+        if (cached) {
+          renderLinks(cached, true);
+        } else {
+          showError('Impossible de charger liens.json et aucune liste enregistrée n\'est disponible.');
+        }
+      }
+
+      function loadLinks() {
+        showLoading();
+        var done = false;
+        var xhr = new XMLHttpRequest();
+        var url = JSON_URL + '?t=' + new Date().getTime();
+
+        function finishWithError() {
+          if (done) {
+            return;
+          }
+          done = true;
+          handleLoadFailure();
+        }
+
+        xhr.open('GET', url, true);
+        xhr.timeout = 10000;
+
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4 || done) {
+            return;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var parsed = JSON.parse(xhr.responseText);
+              var valid = parseLinks(parsed);
+              if (valid) {
+                done = true;
+                saveCache(valid);
+                renderLinks(valid, false);
+                return;
+              }
+            } catch (e) {
+              // JSON invalide
+            }
+          }
+          finishWithError();
+        };
+
+        xhr.ontimeout = finishWithError;
+        xhr.onerror = finishWithError;
+
+        try {
+          xhr.send(null);
+        } catch (e) {
+          finishWithError();
+        }
+      }
+
+      retryBtnEl.addEventListener('click', function () {
+        loadLinks();
+      });
+
+      retryBtnEl.addEventListener('focus', function () {
+        clearFocusClasses();
+        retryBtnEl.className = 'retry-btn is-focused';
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var code = e.keyCode || e.which;
+
+        if (errorBoxEl.className.indexOf('visible') !== -1) {
+          if (code === 37 || code === 38 || code === 39 || code === 40) {
+            e.preventDefault();
+            focusRetry();
+          } else if (code === 13) {
+            e.preventDefault();
+            loadLinks();
+          }
+          return;
+        }
+
+        if (buttons.length === 0) {
+          return;
+        }
+
+        var cols = getColumnCount();
+        var nextIndex = currentIndex;
+
+        if (code === 39) {
+          // Droite
+          e.preventDefault();
+          if (currentIndex < buttons.length - 1) {
+            nextIndex = currentIndex + 1;
+          }
+          focusButton(nextIndex);
+        } else if (code === 37) {
+          // Gauche
+          e.preventDefault();
+          if (currentIndex > 0) {
+            nextIndex = currentIndex - 1;
+          }
+          focusButton(nextIndex);
+        } else if (code === 40) {
+          // Bas
+          e.preventDefault();
+          if (currentIndex + cols < buttons.length) {
+            nextIndex = currentIndex + cols;
+          } else if (Math.floor(currentIndex / cols) < Math.floor((buttons.length - 1) / cols)) {
+            nextIndex = buttons.length - 1;
+          }
+          focusButton(nextIndex);
+        } else if (code === 38) {
+          // Haut
+          e.preventDefault();
+          if (currentIndex - cols >= 0) {
+            nextIndex = currentIndex - cols;
+          }
+          focusButton(nextIndex);
+        } else if (code === 13) {
+          // OK / Entrée
+          if (document.activeElement !== buttons[currentIndex]) {
+            e.preventDefault();
+            window.location.href = buttons[currentIndex].href;
+          }
+        }
+      });
+
+      loadLinks();
+    })();
+  </script>
+</body>
+</html>
