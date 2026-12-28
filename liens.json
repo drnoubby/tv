@@ -1,10 +1,6 @@
 [
   {
-    "nom": "Exemple 1",
+    "nom": "Movix",
     "url": "https://example.com"
-  },
-  {
-    "nom": "Exemple 2",
-    "url": "https://example.org"
   }
 ]
